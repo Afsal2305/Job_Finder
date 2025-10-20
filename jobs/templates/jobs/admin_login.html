@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" /> 
+    <title>Login</title>
+    <style>
+        /* General Body Styling */
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: #f5f7fa;
+            font-family: Arial, sans-serif;
+        }
+
+        /* Card Container */
+        .card {
+            background: #ffffff;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            width: 400px;
+        }
+
+        /* Title */
+        .card h1 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Form Styling */
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .input-group {
+            position: relative;
+            display: flex;
+            align-items: center;
+            border-bottom: 2px solid #ccc;
+        }
+
+        .input-group input {
+            border: none;
+            outline: none;
+            width: 100%;
+            padding: 10px 40px;
+            font-size: 1rem;
+            background: transparent;
+        }
+
+        .input-group input:focus {
+            border-bottom: 2px solid #1e293b;
+        }
+
+        .input-group i {
+            position: absolute;
+            left: 10px;
+            color: #888;
+            font-size: 1rem;
+        }
+
+        /* Button Styling */
+        button {
+            margin-top: 1rem;
+            padding: 10px;
+            font-size: 1rem;
+            color: #fff;
+            background: #1e293b;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0f172a;
+        }
+
+        /* Footer Styling */
+        .footer {
+            margin-top: 1.5rem;
+            font-size: 0.8rem;
+            color: #7c8490;
+        }
+
+        .footer a {
+            color: #1e293b;
+            text-decoration: none;
+        }
+
+        
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>Login to Your Account</h1>
+        <form method="POST">
+            {% csrf_token %}
+            
+            <!-- Username Field with Icon -->
+            <div class="input-group">
+                <i class="fas fa-user"></i>
+                <input type="text" name="username" placeholder="Username">
+            </div>
+            
+            <!-- Password Field with Icon -->
+            <div class="input-group">
+                <i class="fas fa-lock"></i>
+                <input type="password" name="password" placeholder="Password">
+            </div>
+            
+            <button type="submit">Login</button>
+        </form>
+        <div class="footer">
+            By logging in, you agree to our 
+            <a href="#">Terms of Service</a> and 
+            <a href="#">Privacy Policy</a>.
+        </div>
+    </div>
+</body>
+</html>

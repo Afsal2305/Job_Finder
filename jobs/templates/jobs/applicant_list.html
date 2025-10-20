@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Applicant List</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #3f51b5;
+            --primary-dark: #303f9f;
+            --accent-color: #ff4081;
+            --background-light: #f4f6f9;
+            --surface-color: #ffffff;
+            --text-color: #333333;
+            --subtle-text: #666666;
+            --border-color: #e0e0e0;
+            --success-color: #4caf50;
+            --shadow-light: 0px 4px 12px rgba(0, 0, 0, 0.08);
+            --shadow-hover: 0px 6px 18px rgba(0, 0, 0, 0.12);
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--background-light);
+            margin: 0;
+            padding: 2rem;
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1.5rem;
+        }
+
+        h1 {
+            text-align: center;
+            color: var(--primary-dark);
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            letter-spacing: 0.5px;
+        }
+
+        .table-wrapper {
+            background-color: var(--surface-color);
+            border-radius: 12px;
+            box-shadow: var(--shadow-light);
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background-color: var(--primary-color);
+            color: #ffffff;
+        }
+
+        th, td {
+            padding: 1rem 1.2rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th {
+            font-weight: 500;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        tbody tr:nth-child(even) {
+            background-color: #fafafa;
+        }
+
+        tbody tr:hover {
+            background-color: #eef2ff;
+            transition: background-color 0.3s ease;
+        }
+
+        td {
+            font-size: 0.9rem;
+        }
+        
+        /* Checkbox styling */
+        input[type="checkbox"] {
+            transform: scale(1.2);
+            cursor: pointer;
+            accent-color: var(--primary-color);
+        }
+        
+        .action-cell {
+            white-space: nowrap;
+        }
+
+        /* Links and buttons */
+        a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .read-more {
+            color: var(--subtle-text);
+            font-style: italic;
+            font-size: 0.85rem;
+        }
+
+        .select-btn {
+            padding: 0.6rem 1.2rem;
+            background-color: var(--primary-color);
+            color: white;
+            font-size: 0.9rem;
+            font-weight: 500;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow-light);
+            display: inline-block;
+        }
+
+        .select-btn:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        /* Status label */
+        .status-label {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--success-color);
+            display: flex;
+            align-items: center;
+        }
+
+        .status-label::before {
+            content: '✅';
+            margin-right: 5px;
+        }
+
+        .bulk-select-container {
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        /* Success popup */
+        #successPopup {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: var(--success-color);
+            color: white;
+            padding: 1.5rem 2.5rem;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 500;
+            box-shadow: 0px 8px 24px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {opacity: 0; transform: translate(-50%, -60%);}
+            to {opacity: 1; transform: translate(-50%, -50%);}
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            body {
+                padding: 1rem;
+            }
+            
+            .container {
+                padding: 0.5rem;
+            }
+
+            .table-wrapper {
+                overflow-x: auto;
+            }
+
+            table {
+                min-width: 600px;
+            }
+
+            th, td {
+                padding: 0.8rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 1.8rem;
+                margin-bottom: 1.5rem;
+            }
+
+            th, td {
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Applicant List</h1>
+        <div class="table-wrapper">
+            <form id="select-applicants-form" method="POST" action="{% url 'select_applicants' job.id %}">
+                {% csrf_token %}
+                <table>
+                    <thead>
+                        <tr>
+                            <th class="select-col">Select</th>
+                            <th>Applicant Name</th>
+                            <th>Email</th>
+                            <th>Resume</th>
+                            <th>Cover Letter</th>
+                            <th>Applied At</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for application in applications %}
+                        <tr id="application-row-{{ application.id }}">
+                            <td class="select-col">
+    {% if application.is_selected %}
+        <span class="status-label"></span>
+    {% else %}
+        <input type="checkbox" name="selected_applicants" value="{{ application.id }}">
+    {% endif %}
+</td>
+
+                            <td>{{ application.name }}</td>
+                            <td>{{ application.email }}</td>
+                            <td>
+                                {% if application.resume %}
+                                <a href="{{ application.resume.url }}" target="_blank">View Resume</a>
+                                {% else %}
+                                <span>No resume uploaded</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                {{ application.cover_letter|truncatewords:10 }}
+                                {% if application.cover_letter|length > 100 %}
+                                    <a href="#" class="read-more">...Read More</a>
+                                {% endif %}
+                            </td>
+                            <td>{{ application.applied_at|date:"Y-m-d H:i" }}</td>
+                            <td class="action-cell">
+                                {% if application.is_selected %}
+                                <div class="status-label">Selected</div>
+                                {% else %}
+                                <button type="button" class="select-btn individual-select" data-app-id="{{ application.id }}">Select</button>
+                                <div id="status-{{ application.id }}" class="status-label" style="display:none;"></div>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+                <!-- <div class="bulk-select-container">
+                    <button type="submit" class="select-btn">Select Selected Applicants</button>
+                </div> -->
+            </form>
+        </div>
+    </div>
+
+    <div id="successPopup">✅ Applicants Selected</div>
+
+    <script>
+    // ✅ Handle main form submission (bulk selection)
+    document.getElementById("select-applicants-form").addEventListener("submit", function(e) {
+        e.preventDefault();
+
+        fetch(this.action, {
+            method: "POST",
+            body: new FormData(this),
+            headers: { "X-Requested-With": "XMLHttpRequest" }
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.status === "success") {
+                // ✅ Show success popup
+                let popup = document.getElementById("successPopup");
+                popup.style.display = "block";
+                setTimeout(() => popup.style.display = "none", 2000);
+
+                // ✅ Remove checkboxes + select buttons instantly after bulk select
+                if (data.selected_ids) {
+                    data.selected_ids.forEach(appId => {
+                        let row = document.getElementById(`application-row-${appId}`);
+                        if (row) {
+                            // Remove checkbox cell
+                            let checkboxCell = row.querySelector("td:first-child");
+                            if (checkboxCell) checkboxCell.innerHTML = "";
+
+                            // Replace select button with ✅ text
+                            let statusDiv = document.getElementById(`status-${appId}`);
+                            if (statusDiv) {
+                                statusDiv.innerText = "✅ Selected";
+                            }
+                            let btn = row.querySelector(".individual-select");
+                            if (btn) btn.remove();
+                        }
+                    });
+                }
+            }
+        })
+        .catch(error => console.error("Error:", error));
+    });
+
+    // ✅ Handle individual selection
+    document.querySelectorAll(".individual-select").forEach(button => {
+        button.addEventListener("click", function() {
+            let appId = this.dataset.appId;
+            let btn = this;
+
+            fetch("{% url 'select_applicants' job.id %}", {
+                method: "POST",
+                body: new URLSearchParams({
+                    'selected_applicants': appId,
+                    'csrfmiddlewaretoken': '{{ csrf_token }}'
+                }),
+                headers: { "X-Requested-With": "XMLHttpRequest" }
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.status === "success") {
+                    // ✅ Update status
+                    document.getElementById(`status-${appId}`).innerText = "✅ Selected";
+
+                    // Remove select button
+                    btn.remove();
+
+                    // Remove checkbox from the same row
+                    let row = document.getElementById(`application-row-${appId}`);
+                    if (row) {
+                        let checkboxCell = row.querySelector("td:first-child");
+                        if (checkboxCell) checkboxCell.innerHTML = "";
+                    }
+                }
+            })
+            .catch(error => console.error("Error:", error));
+        });
+    });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apply for Job</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <style>
+        :root {
+            --linkedin-blue: #0a66c2;
+            --linkedin-light-blue: #e8f3fc;
+            --linkedin-dark: #191919;
+            --linkedin-gray: #666666;
+            --linkedin-light-gray: #f3f2ef;
+            --linkedin-border: #e0e0e0;
+            --green-tick: #28a745;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background-color: var(--linkedin-light-gray);
+            color: var(--linkedin-dark);
+            font-family: 'Open Sans', Arial, sans-serif;
+            line-height: 1.5;
+        }
+        
+        .container {
+            max-width: 1128px;
+            margin: 0 auto;
+            padding: 24px;
+        }
+        
+        .application-card {
+            background-color: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08);
+            margin: 32px auto;
+            max-width: 576px;
+            overflow: hidden;
+            transition: box-shadow 0.3s ease;
+            animation: fadeIn 0.5s ease forwards;
+        }
+        
+        .application-card:hover {
+            box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08), 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .card-header {
+            padding: 24px 24px 16px;
+            border-bottom: 1px solid var(--linkedin-border);
+        }
+        
+        .card-header h1 {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--linkedin-dark);
+            margin-bottom: 8px;
+        }
+        
+        .job-details {
+            font-size: 14px;
+            color: var(--linkedin-gray);
+            margin-bottom: 8px;
+        }
+        
+        .card-body {
+            padding: 24px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--linkedin-dark);
+        }
+        
+        input[type="text"],
+        input[type="email"],
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--linkedin-border);
+            border-radius: 4px;
+            font-size: 16px;
+            transition: border 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        textarea:focus {
+            border-color: var(--linkedin-blue);
+            box-shadow: 0 0 0 1px var(--linkedin-blue);
+            outline: none;
+        }
+        
+        .file-input-container {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .file-input-label {
+            display: inline-block;
+            background-color: var(--linkedin-light-blue);
+            color: var(--linkedin-blue);
+            padding: 10px 16px;
+            border-radius: 16px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        
+        .file-input-label:hover {
+            background-color: #d0e8ff;
+        }
+        
+        input[type="file"] {
+            position: absolute;
+            left: 0;
+            top: 0;
+            opacity: 0;
+            cursor: pointer;
+        }
+        
+        .file-name {
+            display: inline-block;
+            margin-left: 10px;
+            font-size: 14px;
+            color: var(--linkedin-gray);
+        }
+        
+        .help-text {
+            font-size: 12px;
+            color: var(--linkedin-gray);
+            margin-top: 8px;
+        }
+        
+        .submit-button {
+            background-color: var(--linkedin-blue);
+            color: white;
+            font-weight: 600;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 24px;
+            font-size: 16px;
+            cursor: pointer;
+            width: 100%;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+        
+        .submit-button:hover {
+            background-color: #004182;
+            transform: translateY(-1px);
+        }
+        
+        .submit-button:active {
+            transform: translateY(0);
+        }
+        
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .form-group {
+            animation: slideUp 0.4s ease forwards;
+            opacity: 0;
+            transform: translateY(10px);
+        }
+        
+        .form-group:nth-child(1) { animation-delay: 0.1s; }
+        .form-group:nth-child(2) { animation-delay: 0.2s; }
+        .form-group:nth-child(3) { animation-delay: 0.3s; }
+        .form-group:nth-child(4) { animation-delay: 0.4s; }
+        
+        @keyframes slideUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Modal styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            justify-content: center;
+            align-items: center;
+            animation: fadeInModal 0.3s ease forwards;
+        }
+
+        .modal-content {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            text-align: center;
+            max-width: 400px;
+            width: 100%;
+        }
+
+        .modal-header h2 {
+            color: var(--linkedin-blue);
+            font-size: 24px;
+            margin-bottom: 16px;
+        }
+
+        .modal-body p {
+            font-size: 16px;
+            color: var(--linkedin-dark);
+            margin-bottom: 20px;
+        }
+
+        .modal-body .green-tick {
+            font-size: 40px;
+            color: var(--green-tick);
+            margin-bottom: 20px;
+        }
+
+        .close-button {
+            background-color: var(--linkedin-blue);
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .close-button:hover {
+            background-color: #004182;
+        }
+
+        @keyframes fadeInModal {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="application-card">
+            <div class="card-header">
+                <h1>Apply for {{ job.title }}</h1>
+                <div class="job-details">
+                    at {{ job.company }} • {{ job.location }}
+                </div>
+            </div>
+            
+            <div class="card-body">
+                <form id="job-application-form" action="{% url 'apply_for_job' job.id %}" method="POST" enctype="multipart/form-data">
+                    {% csrf_token %}
+                
+                    <!-- Name Field -->
+                    <div class="form-group">
+                        <label for="name">Full name</label>
+                        <input type="text" id="name" name="name" placeholder="Enter your full name"value="{{ user.username }}"  required>
+                    </div>
+                
+                    <!-- Email Field -->
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" placeholder="Enter your email address"value="{{ user.email }}"  required>
+                    </div>
+                
+                    <!-- Resume Field (Optional) -->
+                    <div class="form-group">
+                        <label for="resume">Resume</label>
+                        <div class="file-input-container">
+                            <label class="file-input-label">
+                                Upload resume
+                                <input type="file" id="resume" name="resume" accept=".pdf,.doc,.docx">
+                            </label>
+                            <span class="file-name" id="file-name">No file chosen</span>
+                        </div>
+                        <p class="help-text">PDF, Word Document (5MB max)</p>
+                    </div>
+                
+                    <!-- Cover Letter Field -->
+                    <div class="form-group">
+                        <label for="cover_letter">Cover letter</label>
+                        <textarea id="cover_letter" name="cover_letter" rows="6" placeholder="Share why you're a good fit for this role..." required></textarea>
+                    </div>
+                
+                    <!-- Submit Button -->
+                    <button type="submit" class="submit-button">Submit application</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal -->
+    <div class="modal" id="submissionModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Application Submitted!</h2>
+            </div>
+            <div class="modal-body">
+                <div class="green-tick">&#10004;</div> <!-- Green Tick Icon -->
+                <p>Your application has been successfully submitted. We will get back to you shortly.</p>
+            </div>
+            <div class="modal-footer">
+                <button class="close-button" id="closeModal">Close</button>
+            </div>
+        </div>
+    </div>
+
+   <script>
+    // Display filename when a file is selected
+    document.getElementById('resume').addEventListener('change', function () {
+        const fileName = this.files[0] ? this.files[0].name : 'No file chosen';
+        document.getElementById('file-name').textContent = fileName;
+    });
+
+    // Close modal when clicking close button and redirect
+    document.getElementById('closeModal').addEventListener('click', function () {
+        document.getElementById('submissionModal').style.display = 'none';
+        window.location.href = "{% url 'job_list' %}";
+    });
+</script>
+
+{% if submitted %}
+<script>
+    // ✅ Show modal after successful submission
+    document.addEventListener('DOMContentLoaded', function () {
+        document.getElementById('submissionModal').style.display = 'flex';
+    });
+</script>
+{% endif %}
+
+
+
+</body>
+</html>

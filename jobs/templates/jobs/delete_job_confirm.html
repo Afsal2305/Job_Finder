@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Confirm Deletion</title>
+</head>
+<body>
+    <h2>Are you sure you want to delete the job "{{ job.title }}"?</h2>
+    <form method="post" action="{% url 'delete_job' job.id %}">
+        {% csrf_token %}
+        <button type="submit">Yes, Delete</button>
+        <a href="{% url 'profile' %}">Cancel</a>
+    </form>
+</body>
+</html>

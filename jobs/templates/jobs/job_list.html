@@ -1,0 +1,941 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JOB FINDER</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+        integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <style>
+        :root {
+            --linkedin-blue: #0a66c2;
+            --linkedin-light-blue: #e8f3fc;
+            --linkedin-dark: #191919;
+            --linkedin-text: #333333;
+            --linkedin-light-gray: #f3f2ef;
+            --linkedin-medium-gray: #e0e0e0;
+            --linkedin-border: #e0e0e0;
+            --box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08), 0 2px 4px rgba(0, 0, 0, 0.05);
+            --hover-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08), 0 8px 16px rgba(0, 0, 0, 0.1);
+            --transition: all 0.2s ease;
+        }
+
+        body {
+            font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+            background-color: var(--linkedin-light-gray);
+            color: var(--linkedin-text);
+            line-height: 1.5;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Navbar styling */
+        .navbar {
+            background-color: white;
+            box-shadow: 0 1px 0 rgba(0, 0, 0, 0.08);
+            padding: 0.5rem 1.5rem;
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        #logo {
+            height: 35px;
+            transition: var(--transition);
+        }
+
+        #logo:hover {
+            transform: scale(1.05);
+        }
+
+        #companyname {
+            font-weight: 500;
+            color: var(--linkedin-dark);
+        }
+
+        #move {
+            color: var(--linkedin-blue);
+            font-weight: 700;
+            font-size: 1.6rem;
+            letter-spacing: -0.5px;
+        }
+
+        .navbar-brand-right {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .navbar-brand-right a {
+            color: var(--linkedin-text);
+            font-size: 1.2rem;
+            transition: var(--transition);
+            padding: 0.5rem;
+            border-radius: 50%;
+        }
+
+        .navbar-brand-right a:hover {
+            background-color: var(--linkedin-light-gray);
+            color: var(--linkedin-blue);
+        }
+
+        /* Hero section / carousel styling */
+        #jobCarousel {
+            margin-bottom: 2rem;
+            box-shadow: var(--box-shadow);
+            border-radius: 0;
+            overflow: hidden;
+            height: 500px;
+        }
+
+        .carousel-inner {
+            height: 500px;
+        }
+
+        .carousel-item {
+            height: 500px;
+            position: relative;
+        }
+
+        .carousel-item img {
+            object-fit: cover;
+            height: 100%;
+            width: 100%;
+            filter: brightness(0.8);
+        }
+
+        .carousel-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.3) 100%);
+            display: flex;
+            align-items: center;
+            padding-left: 10%;
+        }
+
+        .carousel-content {
+            max-width: 550px;
+            color: white;
+        }
+
+        .carousel-content h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .carousel-content p {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        .carousel-button {
+            background-color: var(--linkedin-blue);
+            color: white;
+            border: none;
+            padding: 0.7rem 1.5rem;
+            border-radius: 24px;
+            font-weight: 600;
+            transition: var(--transition);
+            animation: fadeInUp 1.2s ease;
+        }
+
+        .carousel-button:hover {
+            background-color: #004182;
+            box-shadow: 0 0 0 2px #004182;
+        }
+
+        .carousel-control-prev,
+        .carousel-control-next {
+            width: 5%;
+            opacity: 0.7;
+        }
+
+        .carousel-control-prev:hover,
+        .carousel-control-next:hover {
+            opacity: 1;
+        }
+
+        /* Main container */
+        .main-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        /* Search box */
+        .search-container {
+            background-color: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+            animation: fadeIn 0.6s ease;
+        }
+
+        .search-container:hover {
+            box-shadow: var(--hover-shadow);
+        }
+
+        .search-form {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .search-input {
+            flex: 1;
+            padding: 0.7rem 1rem;
+            border: 1px solid var(--linkedin-border);
+            border-radius: 4px;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .search-input:focus {
+            border-color: var(--linkedin-blue);
+            box-shadow: 0 0 0 1px var(--linkedin-blue);
+            outline: none;
+        }
+
+        .search-button {
+            background-color: var(--linkedin-blue);
+            color: white;
+            border: none;
+            padding: 0.7rem 1.5rem;
+            border-radius: 24px;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .search-button:hover {
+            background-color: #004182;
+        }
+
+        /* Job listings */
+        .jobs-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .jobs-title {
+            font-size: 1.4rem;
+            font-weight: 500;
+            color: var(--linkedin-dark);
+            margin: 0;
+        }
+
+        .jobs-count {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .job-listings {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .job-card {
+            background-color: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+            border-left: 4px solid transparent;
+            position: relative;
+            overflow: hidden;
+            animation: fadeIn 0.6s ease;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .job-card:hover {
+            box-shadow: var(--hover-shadow);
+            border-left: 4px solid var(--linkedin-blue);
+            transform: translateY(-2px);
+        }
+
+        .job-logo {
+            width: 50px;
+            height: 50px;
+            background-color: var(--linkedin-light-blue);
+            border-radius: 4px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .job-logo i {
+            color: var(--linkedin-blue);
+            font-size: 1.5rem;
+        }
+
+        .job-title {
+            margin-top: 0;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .job-title a {
+            color: var(--linkedin-dark);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .job-title a:hover {
+            color: var(--linkedin-blue);
+        }
+
+        .job-company {
+            font-size: 0.95rem;
+            color: #666;
+            margin-bottom: 0.5rem;
+        }
+
+        .job-location {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 0.5rem;
+        }
+
+        .job-meta {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #666;
+            font-size: 0.8rem;
+            margin-top: 0.5rem;
+        }
+
+        .job-posted {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .job-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin: 1rem 0;
+        }
+
+        .job-tag {
+            background-color: var(--linkedin-light-blue);
+            color: var(--linkedin-blue);
+            font-size: 0.8rem;
+            padding: 0.3rem 0.6rem;
+            border-radius: 4px;
+        }
+
+        .job-actions {
+            margin-top: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 1rem;
+            border-top: 1px solid var(--linkedin-medium-gray);
+        }
+
+        .save-button {
+            background: none;
+            border: none;
+            color: #666;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+            font-size: 0.9rem;
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: 4px;
+            transition: var(--transition);
+        }
+
+        .save-button:hover {
+            background-color: var(--linkedin-light-gray);
+            color: var(--linkedin-dark);
+        }
+
+        .apply-button {
+            background-color: var(--linkedin-blue);
+            color: white;
+            border: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 24px;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .apply-button:hover {
+            background-color: #004182;
+        }
+
+        /* Footer */
+        footer {
+            background-color:#283e4a;
+            color:#fff;
+            padding: 2rem 0;
+            margin-top: 3rem;
+            border-top: 1px solid var(--linkedin-border);
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-logo img {
+            height: 30px;
+        }
+
+        .footer-logo span {
+            font-weight: 600;
+            color: var(--linkedin-blue);
+        }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-column h4 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: #fff;
+        }
+
+        .footer-column ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .footer-column li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-column a {
+            color:#fff;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .footer-column a:hover {
+            color: var(--linkedin-blue);
+            text-decoration: underline;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-social a {
+            color: #fff;
+            font-size: 1.2rem;
+            transition: var(--transition);
+        }
+
+        .footer-social a:hover {
+            color: var(--linkedin-blue);
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid #fff;
+            font-size: 0.8rem;
+        }
+
+        .footer-copyright {
+            color: #ffff;
+        }
+
+        .footer-legal {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .footer-legal a {
+            color: #fff;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-legal a:hover {
+            color: var(--linkedin-blue);
+            text-decoration: underline;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animated {
+            animation-duration: 0.6s;
+            animation-fill-mode: both;
+        }
+
+        .fadeIn {
+            animation-name: fadeIn;
+        }
+
+        .fadeInUp {
+            animation-name: fadeInUp;
+        }
+
+        /* Animation delays for staggered effect */
+        .delay-1 {
+            animation-delay: 0.1s;
+        }
+
+        .delay-2 {
+            animation-delay: 0.2s;
+        }
+
+        .delay-3 {
+            animation-delay: 0.3s;
+        }
+
+        .delay-4 {
+            animation-delay: 0.4s;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            #jobCarousel, .carousel-inner, .carousel-item {
+                height: 350px;
+            }
+
+            .carousel-content h2 {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            #move {
+                font-size: 1.4rem;
+            }
+            
+            #jobCarousel, .carousel-inner, .carousel-item {
+                height: 300px;
+            }
+            
+            .carousel-content h2 {
+                font-size: 1.7rem;
+            }
+            
+            .carousel-content p {
+                font-size: 1rem;
+            }
+            
+            .job-listings {
+                grid-template-columns: 1fr;
+            }
+            
+            .search-form {
+                flex-direction: column;
+            }
+            
+            .footer-links {
+                gap: 1rem;
+            }
+            
+            .footer-column {
+                width: 45%;
+            }
+        }
+
+        @media (max-width: 576px) {
+            #jobCarousel, .carousel-inner, .carousel-item {
+                height: 250px;
+            }
+            
+            .carousel-overlay {
+                padding-left: 5%;
+            }
+            
+            .carousel-content h2 {
+                font-size: 1.5rem;
+            }
+            
+            .footer-bottom {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: flex-start;
+            }
+            
+            .footer-column {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light sticky-top">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">
+                <img id="logo" src="{% static 'img\file (9).png' %}" alt="company logo">
+                <span id="move">JOB FINDER</span>
+            </a>
+
+            <!-- Right-side icons -->
+            <div class="navbar-brand-right">
+                <a href="{% url 'home' %}" title="Home"><i class="fa-solid fa-house"></i></a>
+                <a href="{% url 'profile' %}" title="Profile"><i class="fa-solid fa-user"></i></a>
+                <!-- <a href="#" title="Notifications"><i class="fa-solid fa-bell"></i></a> -->
+                <!-- <a href="#" title="Messages"><i class="fa-solid fa-envelope"></i></a> -->
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section / Carousel -->
+    <div id="jobCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="5000">
+        <div class="carousel-inner">
+            <div class="carousel-item active">
+                <img src="https://static.vecteezy.com/system/resources/previews/000/174/133/original/job-search-in-newspaper-vector.jpg" class="d-block w-100" alt="First slide">
+                <div class="carousel-overlay">
+                    <div class="carousel-content">
+                        <h2>Find Your Dream Job Today</h2>
+                        <p>Explore thousands of job opportunities from top companies</p>
+                        <button class="carousel-button">Start Your Search</button>
+                    </div>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <img src="https://www.wikitechy.com/technology/wp-content/uploads/2021/12/job-search.png" class="d-block w-100" alt="Second slide">
+                <div class="carousel-overlay">
+                    <div class="carousel-content">
+                        <h2>Take Your Career to New Heights</h2>
+                        <p>Connect with industry leaders and find perfect opportunities</p>
+                        <button class="carousel-button">Discover Jobs</button>
+                    </div>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <img src="https://www.careerhigher.co/wp-content/uploads/2021/02/Top-10-Global-Job-Search-Sites-in-2021-1.png" class="d-block w-100" alt="Third slide">
+                <div class="carousel-overlay">
+                    <div class="carousel-content">
+                        <h2>Build Your Professional Network</h2>
+                        <p>Connect with colleagues and discover new career opportunities</p>
+                        <button class="carousel-button">Get Started</button>
+                    </div>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <img src="https://static.vecteezy.com/ti/gratis-vektor/p2/169246-jobsuche-design-kostenlos-vektor.jpg" class="d-block w-100" alt="Fourth slide">
+                <div class="carousel-overlay">
+                    <div class="carousel-content">
+                        <h2>Your Next Opportunity Awaits</h2>
+                        <p>Apply to positions that match your skills and experience</p>
+                        <button class="carousel-button">Browse Jobs</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#jobCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Previous</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#jobCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Next</span>
+        </button>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-container">
+        <!-- Search Box -->
+      <div class="search-container animated fadeIn">
+        <form class="search-form" id="search-form">
+            <input type="text" class="search-input" id="job-title" placeholder="Job title ">
+            <input type="text" class="search-input" id="location" placeholder="Location">
+            <button type="submit" class="search-button">
+                <i class="fas fa-search me-2"></i> Search
+            </button>
+        </form>
+    </div>
+
+        <!-- Job Listings Header -->
+        <div class="jobs-header">
+            <h2 class="jobs-title">Recommended Jobs</h2>
+            <span class="jobs-count">{% if jobs %}{{ jobs|length }} jobs found{% else %}No jobs available{% endif %}</span>
+        </div>
+
+        <!-- Job Listings -->
+       <ul class="list-unstyled job-listings" id="job-listings">
+        {% for job in jobs %}
+        <li class="animated fadeIn delay-{{ forloop.counter|divisibleby:4|yesno:'4,forloop.counter' }}">
+            <div class="job-card">
+                <div class="job-logo">
+                    <i class="fas fa-briefcase"></i>
+                </div>
+                <h3 class="job-title"><a href="{% url 'job_detail' job.id %}">{{ job.title }}</a></h3>
+                <p class="job-company">Salary: {{ job.salary }}</p>
+                <div class="job-location">
+                    <i class="fas fa-map-marker-alt"></i> 
+                    {{ job.location }}
+                </div>
+                <div class="job-tags">
+                    <span class="job-tag">Full-time</span>
+                    <span class="job-tag">Remote</span>
+                </div>
+                <div class="job-meta">
+                    <div class="job-posted">
+                        <i class="far fa-clock"></i>
+                        Posted {{ job.posted_at|date:"F j, Y" }}
+                    </div>
+                </div>
+                <div class="job-actions">
+                    <button class="save-button">
+                        <i class="far fa-bookmark"></i> Save
+                    </button>
+                    <a href="{% url 'job_detail' job.id %}">
+                        <button class="apply-button">Apply Now</button>
+                    </a>
+                </div>
+            </div>
+        </li>
+        {% empty %}
+        <li class="animated fadeIn">
+            <div class="job-card" style="text-align: center; padding: 3rem 1.5rem;">
+                <i class="fas fa-search" style="font-size: 3rem; color: #e0e0e0; margin-bottom: 1rem;"></i>
+                <h3 style="margin-bottom: 1rem;">No job postings available</h3>
+                <p style="color: #666;">Check back later for new opportunities.</p>
+            </div>
+        </li>
+        {% endfor %}
+    </ul>
+</div>
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-logo">
+                <img src="{% static 'img\file (9).png' %}" alt="company logo">
+                <span>JOB FINDER</span>
+            </div>
+            <div class="footer-links">
+                <div class="footer-column">
+                    <h4>For Job Seekers</h4>
+                    <ul>
+                        <li><a href="#">Browse Jobs</a></li>
+                        <li><a href="#">Career Advice</a></li>
+                        <li><a href="#">Resume Builder</a></li>
+                        <li><a href="#">Salary Calculator</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>For Employers</h4>
+                    <ul>
+                        <li><a href="#">Post a Job</a></li>
+                        <li><a href="#">Recruiting Solutions</a></li>
+                        <li><a href="#">Talent Search</a></li>
+                        <li><a href="#">Pricing</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>About Us</h4>
+                    <ul>
+                        <li><a href="#">Company</a></li>
+                        <li><a href="#">Leadership</a></li>
+                        <li><a href="#">News</a></li>
+                        <li><a href="#">Careers</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Community</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-social">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+            <div class="footer-bottom">
+                <div class="footer-copyright">
+                    &copy; 2024 JOB FINDER. All rights reserved.
+                </div>
+                <div class="footer-legal">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Cookie Policy</a>
+                    <a href="#">Accessibility</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Custom JavaScript -->
+    <script>
+        // Enhance job card animation on scroll
+        document.addEventListener('DOMContentLoaded', function() {
+            const jobCards = document.querySelectorAll('.job-card');
+            
+            // Apply hover effect to save button
+            const saveButtons = document.querySelectorAll('.save-button');
+            saveButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const icon = this.querySelector('i');
+                    if (icon.classList.contains('far')) {
+                        icon.classList.remove('far');
+                        icon.classList.add('fas');
+                        this.style.color = '#0a66c2';
+                    } else {
+                        icon.classList.remove('fas');
+                        icon.classList.add('far');
+                        this.style.color = '#666';
+                    }
+                });
+            });
+            
+            // Add subtle animation when scrolling
+            function checkScroll() {
+                jobCards.forEach(card => {
+                    const cardTop = card.getBoundingClientRect().top;
+                    const windowHeight = window.innerHeight;
+                    
+                    if (cardTop < windowHeight * 0.85 && !card.classList.contains('showed')) {
+                        card.classList.add('showed');
+                        card.style.opacity = '0';
+                        card.style.transform = 'translateY(20px)';
+                        
+                        setTimeout(() => {
+                            card.style.transition = 'all 0.5s ease';
+                            card.style.opacity = '1';
+                            card.style.transform = 'translateY(0)';
+                        }, 100);
+                    }
+                });
+            }
+            
+            // Initialize animations
+            checkScroll();
+            window.addEventListener('scroll', checkScroll);
+        });
+
+ // Get the form and the job listings container
+    const searchForm = document.getElementById('search-form');
+    const jobListings = document.getElementById('job-listings');
+
+    // Function to filter job listings based on search input
+    function filterJobs(event) {
+        event.preventDefault();
+
+        const jobTitle = document.getElementById('job-title').value.toLowerCase();
+        const location = document.getElementById('location').value.toLowerCase();
+
+        const jobItems = jobListings.getElementsByTagName('li');
+
+        let found = false;
+
+        for (let i = 0; i < jobItems.length; i++) {
+            const jobTitleElement = jobItems[i].querySelector('.job-title').textContent.toLowerCase();
+            const jobLocationElement = jobItems[i].querySelector('.job-location').textContent.toLowerCase();
+
+            if (
+                (jobTitle === '' || jobTitleElement.includes(jobTitle)) &&
+                (location === '' || jobLocationElement.includes(location))
+            ) {
+                jobItems[i].style.display = 'block';
+                found = true;
+            } else {
+                jobItems[i].style.display = 'none';
+            }
+        }
+
+        // If no jobs found, display the "No job postings available" message
+        const noJobMessage = jobListings.querySelector('li.animated');
+        if (!found && noJobMessage) {
+            noJobMessage.style.display = 'block';
+        } else if (found && noJobMessage) {
+            noJobMessage.style.display = 'none';
+        }
+    }
+
+    // Add event listener to the form to trigger filtering on submit
+    searchForm.addEventListener('submit', filterJobs);
+
+
+    </script>
+</body>
+
+</html>

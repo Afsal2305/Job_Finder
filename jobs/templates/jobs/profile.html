@@ -1,0 +1,567 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile | Job Finder</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+        integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --linkedin-blue: #0a66c2;
+            --linkedin-blue-hover: #004182;
+            --linkedin-light-blue: #e8f3fc;
+            --linkedin-dark: #191919;
+            --linkedin-text: #666666;
+            --linkedin-light-gray: #f3f2ef;
+            --linkedin-border: #e0e0e0;
+            --linkedin-green: #057642;
+            --linkedin-success: #057642;
+            --linkedin-danger: #cc1016;
+            --card-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08), 0 2px 4px rgba(0, 0, 0, 0.05);
+            --card-shadow-hover: 0 0 0 1px rgba(0, 0, 0, 0.08), 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background-color: var(--linkedin-light-gray);
+            color: var(--linkedin-dark);
+            font-family: 'Open Sans', Arial, sans-serif;
+            line-height: 1.5;
+        }
+        
+        /* Navbar Styling */
+        .navbar {
+            background-color: white;
+            box-shadow: 0 0 4px rgba(0, 0, 0, 0.15);
+            padding: 0;
+        }
+        
+        .navbar-brand {
+            padding: 8px 0;
+            display: flex;
+            align-items: center;
+        }
+        
+        #logo {
+            height: 35px;
+            margin-right: 12px;
+            transition: transform 0.2s ease;
+        }
+        
+        #logo:hover {
+            transform: scale(1.05);
+        }
+        
+        #companyname {
+            color: var(--linkedin-dark);
+            font-weight: 600;
+        }
+        
+        #move {
+            color: var(--linkedin-blue);
+            font-weight: 700;
+            font-size: 1.4rem;
+            letter-spacing: -0.5px;
+            margin-left: 8px;
+        }
+        
+        .navbar-nav .nav-link {
+            color: var(--linkedin-text);
+            padding: 12px 16px;
+            border-radius: 4px;
+            transition: all 0.2s ease;
+            margin: 0 4px;
+        }
+        
+        .navbar-nav .nav-link:hover {
+            background-color: var(--linkedin-light-gray);
+        }
+        
+        .navbar-nav .nav-link i {
+            font-size: 1.2rem;
+        }
+        
+        /* Main Content Styling */
+        .container {
+            max-width: 1128px;
+            margin: 0 auto;
+            padding: 24px 16px;
+        }
+        
+        .card {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: var(--card-shadow);
+            margin-bottom: 24px;
+            overflow: hidden;
+            border: none;
+            transition: box-shadow 0.3s ease;
+        }
+        
+        .card:hover {
+            box-shadow: var(--card-shadow-hover);
+        }
+        
+        .card-header {
+            padding: 16px 24px;
+            border-bottom: 1px solid var(--linkedin-border);
+            background-color: white;
+        }
+        
+        .card-title {
+            margin: 0;
+            color: var(--linkedin-dark);
+            font-size: 18px;
+            font-weight: 600;
+        }
+        
+        .card-body {
+            padding: 24px;
+        }
+        
+        /* Profile Section */
+        .profile-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 32px 24px;
+        }
+        
+        .profile-picture {
+            width: 104px;
+            height: 104px;
+            border-radius: 50%;
+            border: 4px solid white;
+            box-shadow: 0 0 0 1px var(--linkedin-border);
+            margin-bottom: 20px;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        
+        .profile-picture:hover {
+            transform: scale(1.05);
+        }
+        
+        .profile-name {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--linkedin-dark);
+        }
+        
+        .profile-headline {
+            color: var(--linkedin-text);
+            font-size: 16px;
+            text-align: center;
+            margin-bottom: 16px;
+        }
+        
+        /* Form Elements */
+        .form-control {
+            padding: 12px;
+            border: 1px solid var(--linkedin-border);
+            border-radius: 4px;
+            margin-bottom: 16px;
+            font-size: 14px;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .form-control:focus {
+            border-color: var(--linkedin-blue);
+            box-shadow: 0 0 0 1px var(--linkedin-blue);
+            outline: none;
+        }
+        
+        textarea.form-control {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        .btn {
+            font-weight: 600;
+            padding: 10px 24px;
+            border-radius: 24px;
+            font-size: 16px;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+        
+        .btn-primary {
+            background-color: var(--linkedin-blue);
+            border-color: var(--linkedin-blue);
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--linkedin-blue-hover);
+            border-color: var(--linkedin-blue-hover);
+            transform: translateY(-2px);
+        }
+        
+        .btn-outline-primary {
+            color: var(--linkedin-blue);
+            border-color: var(--linkedin-blue);
+            background-color: transparent;
+        }
+        
+        .btn-outline-primary:hover {
+            background-color: var(--linkedin-light-blue);
+            color: var(--linkedin-blue);
+            transform: translateY(-2px);
+        }
+        
+        .btn-danger {
+            background-color: white;
+            color: var(--linkedin-danger);
+            border: 1px solid var(--linkedin-danger);
+            padding: 4px 12px;
+            font-size: 14px;
+        }
+        
+        .btn-danger:hover {
+            background-color: rgba(204, 16, 22, 0.1);
+            color: var(--linkedin-danger);
+        }
+        
+        .btn-group {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        
+        /* Job Items */
+        .job-item {
+            border: 1px solid var(--linkedin-border);
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 12px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            text-decoration: none;
+            color: var(--linkedin-dark);
+            background-color: white;
+        }
+        
+        .job-item:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--card-shadow-hover);
+            border-color: var(--linkedin-blue);
+        }
+        
+        .job-item h5 {
+            margin: 0;
+            font-weight: 600;
+            color: var(--linkedin-dark);
+        }
+        
+        .job-item .btn-view {
+            color: var(--linkedin-blue);
+            font-weight: 600;
+            font-size: 14px;
+        }
+        
+        /* Application List */
+        .application-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .application-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px;
+            border-bottom: 1px solid var(--linkedin-border);
+        }
+        
+        .application-item:last-child {
+            border-bottom: none;
+        }
+        
+        .application-details {
+            flex: 1;
+        }
+        
+        .application-title {
+            font-weight: 600;
+            margin-bottom: 4px;
+            color: var(--linkedin-dark);
+        }
+        
+        .application-date {
+            color: var(--linkedin-text);
+            font-size: 14px;
+        }
+        
+        /* Notification List */
+        .notification-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .notification-item {
+            padding: 16px;
+            border-bottom: 1px solid var(--linkedin-border);
+        }
+        
+        .notification-item:last-child {
+            border-bottom: none;
+        }
+        
+        .notification-content {
+            margin-bottom: 4px;
+        }
+        
+        .notification-date {
+            color: var(--linkedin-text);
+            font-size: 14px;
+        }
+        
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .card {
+            animation: fadeIn 0.5s ease forwards;
+        }
+        
+        .card:nth-child(1) { animation-delay: 0.1s; }
+        .card:nth-child(2) { animation-delay: 0.2s; }
+        .card:nth-child(3) { animation-delay: 0.3s; }
+        .card:nth-child(4) { animation-delay: 0.4s; }
+        
+        /* Responsive Adjustments */
+        @media (max-width: 768px) {
+            .container {
+                padding: 16px 12px;
+            }
+            
+            .profile-section {
+                padding: 24px 16px;
+            }
+            
+            .profile-name {
+                font-size: 20px;
+            }
+            
+            .btn-group {
+                flex-direction: column;
+                width: 100%;
+            }
+            
+            .btn-group .btn {
+                width: 100%;
+                margin-bottom: 8px;
+            }
+            
+            .application-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .application-item form {
+                margin-top: 12px;
+                align-self: flex-end;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-light">
+  <div class="container">
+      <a class="navbar-brand" href="#">
+          <img id="logo" src="{% static 'img/file (9).png' %}" alt="Job Finder Logo">
+          <span id="move">JOB FINDER</span>
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" 
+              aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto">
+              <li class="nav-item">
+                  <a href="{% url 'job_list' %}" class="nav-link">
+                      <i class="fa-solid fa-briefcase"></i>
+                      <span class="d-none d-lg-inline ms-1">Jobs</span>
+                  </a>
+              </li>
+              <li class="nav-item">
+                  <a href="{% url 'home' %}" class="nav-link">
+                      <i class="fa-solid fa-house"></i>
+                      <span class="d-none d-lg-inline ms-1">Home</span>
+                  </a>
+              </li>
+              
+              <!-- Logout Icon -->
+              {% if user.is_authenticated %}
+                  <li class="nav-item">
+                      <form method="POST" action="{% url 'logout' %}" style="display: inline;">
+                          {% csrf_token %}
+                          <button type="submit" class="nav-link btn btn-link">
+                              <i class="fa-solid fa-right-from-bracket"></i>
+                              <span class="d-none d-lg-inline ms-1">Logout</span>
+                          </button>
+                      </form>
+                  </li>
+              {% endif %}
+          </ul>
+      </div>
+  </div>
+</nav>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Profile Card -->
+        <div class="card mb-4">
+            <div class="profile-section">
+                <img src="https://static.vecteezy.com/system/resources/previews/020/911/747/original/user-profile-icon-profile-avatar-user-icon-male-icon-face-icon-profile-icon-free-png.png" alt="Profile Picture" class="profile-picture">
+                <h1 class="profile-name">{{ user.username }}</h1>
+                <p class="profile-headline">Welcome to your Job Finder profile! Manage your job postings and applications here.</p>
+            </div>
+        </div>
+        
+        <!-- Post a Job Card -->
+        <div class="card mb-4">
+            <div class="card-header">
+                <h2 class="card-title">Post a New Job</h2>
+            </div>
+            <div class="card-body">
+                <form method="post" action="{% url 'add_job' %}">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label for="jobTitle" class="form-label">Job Title</label>
+                        <input type="text" class="form-control" id="jobTitle" name="title" placeholder="e.g., Software Engineer" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="location" class="form-label">Location</label>
+                        <input type="text" class="form-control" id="location" name="location" placeholder="e.g., New York, NY (Remote)" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="salary" class="form-label">Salary</label>
+                        <input type="text" class="form-control" id="salary" name="salary" placeholder="e.g., $80,000 - $120,000/year" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="description" class="form-label">Job Description</label>
+                        <textarea class="form-control" id="description" name="description" placeholder="Describe the responsibilities, qualifications, and benefits..." required></textarea>
+                    </div>
+                    <div class="btn-group">
+                        <button type="submit" class="btn btn-primary">Post Job</button>
+                        <!-- <a href="{% url 'jobs_list' %}" class="btn btn-outline-primary">Posted Jobs</a> -->
+                    </div>
+                </form>
+            </div>
+        </div>
+        
+        <!-- Your Job Postings Card -->
+        <div class="card mb-4">
+            <div class="card-header">
+                <h2 class="card-title">Your Job Postings</h2>
+            </div>
+            <div class="card-body">
+                {% if posted_jobs %}
+                    {% for job in posted_jobs %}
+                        <a href="{% url 'applicant_list' job.id %}" class="job-item">
+                            <h5>{{ job.title }}</h5>
+                            <span class="btn-view">View Applicants</span>
+                        </a>
+                    {% endfor %}
+                {% else %}
+                    <p class="text-center py-3">You haven't posted any jobs yet.</p>
+                {% endif %}
+            </div>
+        </div>
+        
+        <!-- Your Applications Card -->
+        <div class="card mb-4">
+            <div class="card-header">
+                <h2 class="card-title">Your Job Applications</h2>
+            </div>
+            <div class="card-body">
+                {% if user_applications %}
+                    <ul class="application-list">
+                        {% for application in user_applications %}
+                            <li class="application-item">
+                                <div class="application-details">
+                                    <div class="application-title">{{ application.job.title }}</div>
+                                    <div class="application-date">Applied on {{ application.applied_at|date:"F j, Y" }}</div>
+                                </div>
+                                <form method="POST" action="{% url 'delete_application' application.id %}">
+                                    {% csrf_token %}
+                                    <button type="submit" class="btn btn-danger">Withdraw</button>
+                                </form>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    <p class="text-center py-3">You haven't applied to any jobs yet.</p>
+                {% endif %}
+            </div>
+        </div>
+        
+        <!-- Notifications Card -->
+        <div class="card mb-4">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h2 class="card-title">Notifications</h2>
+                {% if notifications %}
+                    <form method="POST" action="{% url 'clear_notifications' %}">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-sm btn-outline-primary">Clear All</button>
+                    </form>
+                {% endif %}
+            </div>
+            <div class="card-body">
+                {% if notifications %}
+                    <ul class="notification-list">
+    {% for notification in notifications %}
+        <li class="notification-item">
+            <div class="notification-content">
+                <strong>{{ notification.job.title }}:</strong> {{ notification.message }}
+                <br>
+                <!-- <small class="text-muted">We will contact you through email.</small> -->
+            </div>
+            <div class="notification-date">{{ notification.created_at|date:"F j, Y" }}</div>
+        </li>
+    {% endfor %}
+</ul>
+
+                {% else %}
+                    <p class="text-center py-3">No new notifications.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

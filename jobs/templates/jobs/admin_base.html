@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>{% block title %}Admin Panel{% endblock %}</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      background: #f4f6f9;
+      color: #222;
+    }
+    a { text-decoration: none; color: inherit; }
+
+    /* ===== Sidebar ===== */
+    .sidebar {
+      width: 240px;
+      background: linear-gradient(180deg, #0790f9, #86c2dc);
+      color: #fff;
+      height: 100vh;
+      position: fixed;
+      top: 0; left: 0;
+      display: flex;
+      flex-direction: column;
+      padding: 20px;
+      box-shadow: 2px 0 10px rgba(0, 0, 0, 0.12);
+      transition: left 0.3s ease-in-out;
+      z-index: 1200;
+    }
+    .sidebar h2 { font-size: 22px; margin: 0 0 25px; text-align: center; }
+    .sidebar ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 14px; }
+    .sidebar li { display: block; }
+    .sidebar a, .sidebar button {
+      display: flex; align-items: center; gap: 10px;
+      padding: 10px 14px; border-radius: 8px; font-weight: 600;
+      color: #fff; background: transparent; border: none; cursor: pointer; width: 100%; text-align: left;
+    }
+    .sidebar a:hover, .sidebar button:hover { background: rgba(255,255,255,0.18); }
+
+    /* ===== Main ===== */
+    .main-content { margin-left: 260px; padding: 30px 40px; min-height: 100vh; }
+    .main-title { font-size: 26px; font-weight: 700; margin: 0 0 20px; color: #1f2d3d; }
+
+    /* Toggle Button */
+.menu-toggle {
+  display: none;
+  position: fixed;
+  top: 12px;
+  left: 25px;
+  font-size: 16px;     /* smaller icon */
+  background: #0790f9;
+  color: #fff;
+  border: none;
+  padding: 2px 6px;    /* tiny padding */
+  border-radius: 4px;  /* subtle rounding */
+  z-index: 1300;
+  cursor: pointer;
+}
+
+
+    /* ===== Mobile view ===== */
+    @media (max-width: 768px) {
+      .sidebar { left: -260px; }
+      .sidebar.active { left: 0; }
+      .menu-toggle { display: block; }
+      .main-content { margin-left: 0; padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Sidebar -->
+  <div class="sidebar" id="sidebar">
+    <h2>⚡ Admin Panel</h2>
+    <ul>
+      <li><a href="{% url 'show_jobs' %}">🏠 <span>Dashboard</span></a></li>
+      <li><a href="{% url 'admin_job' %}">💼 <span>Jobs</span></a></li>
+      <li><a href="{% url 'admin_user' %}">👥 <span>Users</span></a></li>
+      <li>
+        <form method="post" action="{% url 'admin_logout' %}">
+          {% csrf_token %}
+          <button type="submit">🚪 <span>Logout</span></button>
+        </form>
+      </li>
+    </ul>
+  </div>
+
+  <!-- Mobile Toggle Button -->
+  <button class="menu-toggle" id="menuToggle">☰</button>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    {% block content %}{% endblock %}
+  </div>
+
+  <!-- JS -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const sidebar = document.getElementById('sidebar');
+      const menuToggle = document.getElementById('menuToggle');
+
+      menuToggle.addEventListener('click', () => {
+        sidebar.classList.toggle('active');
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!sidebar.contains(e.target) && !menuToggle.contains(e.target)) {
+          sidebar.classList.remove('active');
+        }
+      });
+    });
+  </script>
+</body>
+</html>

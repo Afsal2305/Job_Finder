@@ -1,0 +1,750 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JobFinder | Your Career Platform</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+        integrity="sha512-Kc323vGBEqzQqv1cwx4OnYxTxve5UMg5GT6L4JJg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link href='https://fonts.googleapis.com/css?family=Open+Sans:400,600,700' rel='stylesheet' type='text/css'>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f3f2ef;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* Navbar Styles */
+        .navbar {
+            background-color: white;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            padding: 0.5rem 2rem;
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            top: 0;
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+        }
+
+        .navbar-brand img {
+            height: 35px;
+            width: auto;
+        }
+
+        #companyname {
+            color: #0a66c2;
+            font-weight: 600;
+            margin-left: 8px;
+            font-size: 1.4rem;
+        }
+
+        .navbar-nav .nav-link {
+            color: #666;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 0.5rem 1rem;
+        }
+
+        .navbar-nav .nav-link:hover {
+            color: #0a66c2;
+        }
+
+        .navbar-nav .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: #0a66c2;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            transition: width 0.3s ease;
+        }
+
+        .navbar-nav .nav-link:hover::after {
+            width: 60%;
+        }
+
+        .navbar-toggler {
+            border: none;
+            color: #0a66c2;
+        }
+
+        #btn {
+            background-color: #0a66c2;
+            color: white;
+            border: none;
+            border-radius: 24px;
+            padding: 8px 16px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        #btn:hover {
+            background-color: #084d92;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(10, 102, 194, 0.25);
+        }
+
+        /* Hero Section */
+        .hero-section {
+            padding-top: 100px;
+            min-height: 85vh;
+            background: linear-gradient(135deg, #ffffff, #f3f2ef);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 2rem;
+            z-index: 10;
+        }
+
+        .hero-heading {
+            font-size: 3rem;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .hero-text {
+            font-size: 1.25rem;
+            color: #666;
+            margin-bottom: 2rem;
+            max-width: 600px;
+        }
+
+        .hero-buttons .btn {
+            padding: 12px 28px;
+            font-weight: 600;
+            border-radius: 30px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-right: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .hero-buttons .btn-primary {
+            background-color: #0a66c2;
+            border: none;
+            box-shadow: 0 4px 12px rgba(10, 102, 194, 0.2);
+        }
+
+        .hero-buttons .btn-primary:hover {
+            background-color: #084d92;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(10, 102, 194, 0.3);
+        }
+
+        .hero-buttons .btn-outline-primary {
+            color: #0a66c2;
+            border: 2px solid #0a66c2;
+            background-color: transparent;
+        }
+
+        .hero-buttons .btn-outline-primary:hover {
+            background-color: #0a66c2;
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(10, 102, 194, 0.3);
+        }
+        .hero-image {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            height: 100%;
+            margin-top: 40px;
+        }
+        
+        .hero-image img {
+            max-width: 80%;
+            height: auto;
+            margin-top: 20px;
+            animation: moveImage 4s infinite ease-in-out;
+        }
+
+        
+        
+        /* Keyframes for animation */
+        @keyframes moveImage {
+            0% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(30px); /* Adjust the value for more or less movement */
+            }
+            100% {
+                transform: translateY(0);
+            }
+        }
+        
+       
+
+        .shape {
+            position: absolute;
+            z-index: 1;
+        }
+
+        .shape-1 {
+            width: 300px;
+            height: 300px;
+            background: rgba(10, 102, 194, 0.1);
+            border-radius: 50%;
+            top: -80px;
+            right: -80px;
+        }
+
+        .shape-2 {
+            width: 200px;
+            height: 200px;
+            background: rgba(10, 102, 194, 0.1);
+            border-radius: 50%;
+            bottom: -50px;
+            left: -50px;
+        }
+
+        /* Stats Section */
+        .stats-section {
+            padding: 80px 0;
+            background-color: white;
+            box-shadow: 0 -4px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 30px 15px;
+            transition: all 0.3s ease;
+            border-radius: 10px;
+        }
+
+        .stat-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+        }
+
+        .stat-icon {
+            font-size: 40px;
+            color: #0a66c2;
+            margin-bottom: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .stat-item:hover .stat-icon {
+            transform: scale(1.2);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .stat-description {
+            font-size: 1rem;
+            color: #666;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Features Section */
+        .feature-section {
+            padding: 80px 0;
+        }
+
+        .feature-card {
+            background-color: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.12);
+        }
+
+        .feature-image {
+            height: 250px;
+            overflow: hidden;
+        }
+
+        .feature-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .feature-card:hover .feature-image img {
+            transform: scale(1.05);
+        }
+
+        .feature-content {
+            padding: 30px;
+        }
+
+        .feature-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .feature-text {
+            color: #666;
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: #283e4a;
+            color: #fff;
+            padding: 60px 0 30px;
+            position: relative;
+            margin-top: 80px;
+        }
+
+        .footer-logo img {
+            height: 50px;
+            width: auto;
+        }
+
+        .footer-brand {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-top: 10px;
+            color: white;
+        }
+
+        .footer-column h5 {
+            color: white;
+            font-weight: 600;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-column h5::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 40px;
+            height: 2px;
+            background-color: #0a66c2;
+        }
+
+        .footer-column p {
+            margin-bottom: 8px;
+            color: #b3b3b3;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .footer-column p:hover {
+            color: white;
+            transform: translateX(5px);
+        }
+
+        .social-links {
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: inline-block;
+            width: 36px;
+            height: 36px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            text-align: center;
+            line-height: 36px;
+            margin-right: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background-color: #0a66c2;
+            transform: translateY(-3px);
+        }
+
+        .contact-info {
+            background-color: rgba(0, 0, 0, 0.2);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 40px;
+        }
+
+        .contact-info p {
+            margin-bottom: 10px;
+            color: #b3b3b3;
+        }
+
+        .contact-info strong {
+            color: white;
+        }
+
+        /* Animations */
+        .animate-fade-in {
+            opacity: 0;
+            animation: fadeIn 1s ease forwards;
+        }
+
+        .animate-fade-up {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeUp 1s ease forwards;
+        }
+
+        .animate-delay-1 {
+            animation-delay: 0.2s;
+        }
+
+        .animate-delay-2 {
+            animation-delay: 0.4s;
+        }
+
+        .animate-delay-3 {
+            animation-delay: 0.6s;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 991px) {
+            .hero-heading {
+                font-size: 2.5rem;
+            }
+            .hero-image {
+                margin-top: 40px;
+            }
+            .navbar {
+                padding: 0.5rem 1rem;
+            }
+        }
+
+        @media (max-width: 767px) {
+            .hero-heading {
+                font-size: 2rem;
+            }
+            .hero-text {
+                font-size: 1rem;
+            }
+            .hero-buttons .btn {
+                padding: 10px 20px;
+                margin-bottom: 10px;
+            }
+            .stat-item {
+                margin-bottom: 30px;
+            }
+            .feature-card {
+                margin-bottom: 30px;
+            }
+            .footer-column {
+                margin-bottom: 30px;
+            }
+        }
+     
+
+    </style>
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <img src="{% static 'img/file (9).png' %}" alt="JobFinder Logo">
+                <span id="companyname">JobFinder</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent"
+                aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarContent">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'job_list' %}">Jobs</a>
+                    </li>
+                  
+                    <li class="nav-item">
+                        <a href="{% url 'profile' %}" class="nav-link">
+                            <i style="color: #0a66c2;"  class="fa-solid fa-user"></i> Profile
+                        </a>
+                    </li>
+                    {% if request.user.is_authenticated %}
+    <li class="nav-item">
+        <a href="{% url 'logout' %}">
+            <button id="btn" class="btn ms-3">Logout</button>
+        </a>
+    </li>
+{% else %}
+    <li class="nav-item">
+        <a href="{% url 'sign_up' %}">
+            <button id="btn" class="btn ms-3">Sign Up</button>
+        </a>
+    </li>
+{% endif %}
+
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 hero-content">
+                    <h1 class="hero-heading animate-fade-up">Your Career Journey Starts Here</h1>
+                    <p class="hero-text animate-fade-up animate-delay-1">
+                        Connect with 10M+ opportunities and 5,000+ employers. India's #1 job platform to discover your next career move.
+                    </p>
+                    <div class="hero-buttons animate-fade-up animate-delay-2">
+                        <a href="{% url 'job_list' %}" class="btn btn-primary">Find Jobs</a>
+                        <a href="{% url 'profile' %}" class="btn btn-outline-primary">Post a Job</a>
+                    </div>
+                </div>
+                <div class="col-lg-6 hero-image">
+                    <div class="shape shape-1"></div>
+                    <div class="shape shape-2"></div>
+                    <img src="{% static 'img\pngtree-online-recruitment-concept-with-a-businessman-holds-big-magnifier-searching-for-png-image_7537121.png' %}" alt="">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="stat-item animate-fade-up">
+                        <div class="stat-icon">
+                            <i class="fa-solid fa-building"></i>
+                        </div>
+                        <div class="stat-number" data-count="1000">1000+</div>
+                        <div class="stat-description">Companies Hiring</div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="stat-item animate-fade-up animate-delay-1">
+                        <div class="stat-icon">
+                            <i class="fa-solid fa-circle-user"></i>
+                        </div>
+                        <div class="stat-number" data-count="4000">4000+</div>
+                        <div class="stat-description">Active Users</div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="stat-item animate-fade-up animate-delay-2">
+                        <div class="stat-icon">
+                            <i class="fa-solid fa-handshake"></i>
+                        </div>
+                        <div class="stat-number" data-count="6000">6000+</div>
+                        <div class="stat-description">Successful Placements</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="feature-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-6 mb-4">
+                    <div class="feature-card animate-fade-up">
+                        <div class="feature-image">
+                            <img src="https://images.pexels.com/photos/3762800/pexels-photo-3762800.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Career Platform">
+                        </div>
+                        <div class="feature-content">
+                            <h3 style="color: #084d92; font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;" class="feature-title">Career Platform for Students & Fresh Grads</h3>
+                            <p class="feature-text">
+                                Explore contests, webinars, take aptitude tests, prepare for your dream career, and find jobs & internships tailored to your skills and aspirations.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 mb-4">
+                    <div class="feature-card animate-fade-up animate-delay-1">
+                        <div class="feature-image">
+                            <img src="https://images.pexels.com/photos/8159/pexels-photo.jpg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="Job Opportunities">
+                        </div>
+                        <div class="feature-content">
+                            <h3  style="color: #084d92; font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;" class="feature-title">Find Work That Fits Your Life</h3>
+                            <p class="feature-text">
+                                Our platform makes it easy to search and apply for roles that match your skills and interests. With opportunities across various fields, you can find work that fits your lifestyle and career goals.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="footer-logo">
+                        <img src="{% static 'img/file (9).png' %}" alt="JobFinder Logo">
+                    </div>
+                    <div class="footer-brand">JobFinder</div>
+                    <p class="mt-3">Connecting talents with opportunities, transforming careers, building futures.</p>
+                    <div class="social-links">
+                        <a style="color: #f3f2ef;" href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a  style="color: #f3f2ef;"  href=""><i class="fab fa-twitter"></i></a>
+                        <a  style="color: #f3f2ef;" href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a style="color: #f3f2ef;" href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="footer-column">
+                        <h5>Company</h5>
+                        <p>About Us</p>
+                        <p>Our Team</p>
+                        <p>Careers</p>
+                        <p>Advertise with Us</p>
+                        <p>Contact Us</p>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="footer-column">
+                        <h5>Employers Zone</h5>
+                        <p>Post Job for Free</p>
+                        <p>End-to-End Recruitment</p>
+                        <p>Online Assessment</p>
+                        <p>Resume Search</p>
+                        <p>Terms and Conditions</p>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="footer-column">
+                        <h5>Candidates Zone</h5>
+                        <p>Job Search</p>
+                        <p>Career Resources</p>
+                        <p>Resume Builder</p>
+                        <p>Interview Tips</p>
+                        <p>Salary Calculator</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="contact-info">
+                <div class="row">
+                    <div class="col-md-4 mb-3 mb-md-0">
+                        <p><strong><i class="fa-solid fa-phone"></i> Phone:</strong> +91 7994 0000000</p>
+                    </div>
+                    <div class="col-md-4 mb-3 mb-md-0">
+                        <p><strong><i class="fa-solid fa-envelope"></i> Email:</strong> contact@jobfinder.in</p>
+                    </div>
+                    <div class="col-md-4">
+                        <p><strong><i class="fa-solid fa-location-dot"></i> Location:</strong> India</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-4">
+                <p>&copy; 2025 JobFinder. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom JS for animations -->
+    <script>
+        // Simple animation for stats counters
+        document.addEventListener('DOMContentLoaded', function() {
+            // Intersection Observer for animations
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                        
+                        // If it's a stat number, animate the counting
+                        if (entry.target.classList.contains('stat-number')) {
+                            const finalValue = entry.target.getAttribute('data-count');
+                            animateValue(entry.target, 0, finalValue, 2000);
+                        }
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            // Observe all animation elements
+            document.querySelectorAll('.animate-fade-up, .animate-fade-in, .stat-number').forEach(el => {
+                observer.observe(el);
+            });
+            
+            // Function to animate counting
+            function animateValue(obj, start, end, duration) {
+                let startTimestamp = null;
+                const step = (timestamp) => {
+                    if (!startTimestamp) startTimestamp = timestamp;
+                    const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                    obj.innerHTML = Math.floor(progress * (end - start) + start) + '+';
+                    if (progress < 1) {
+                        window.requestAnimationFrame(step);
+                    }
+                };
+                window.requestAnimationFrame(step);
+            }
+        });
+    </script>
+</body>
+
+</html>
